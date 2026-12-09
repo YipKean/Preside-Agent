@@ -1,0 +1,36 @@
+[
+  {
+    "question": "If I set myOption=\"hello\" on a field in my form XML, how do I read it in my form control?",
+    "expected_answer": "Read args.myOption in the form control. Its value is \"hello\".",
+    "expected_sources": [
+      "https://docs.preside.org/devguides/presideforms/controls.html"
+    ]
+  },
+  {
+    "question": "In a Preside form, which part usually shows the field label and validation error?",
+    "expected_answer": "The field layout shows the label and validation error. The form control renders the input.",
+    "expected_sources": [
+      "https://docs.preside.org/devguides/presideforms/controls.html"
+    ]
+  },
+  {
+    "question": "When editing an existing record, the field has a default value and the record has a saved value. What does Preside pass to the control as args.defaultValue?",
+    "expected_answer": "The saved value. Preside uses the field's default attribute only when there is no saved value.",
+    "expected_sources": [
+      "https://docs.preside.org/devguides/presideforms/controls.html"
+    ]
+  },
+  {
+    "question": "I want an API token field to use a password input with a max length of 50. What is the <field> line, and how does the control read that limit?",
+    "expected_answer": "<field name=\"api_token\" control=\"password\" maxLength=\"50\" />. Preside passes all field attributes to the control through args, so the control reads args.maxLength.",
+    "expected_sources": [
+      "https://docs.preside.org/devguides/presideforms/anatomy.html",
+      "https://docs.preside.org/devguides/presideforms/controls.html"
+    ]
+  },
+  {
+    "question": "In the CRM layout pixl8crm.forms.formFieldLayoutColumns, what do isFirst and isLast do?",
+    "expected_answer": "Not in the docs.",
+    "expected_sources": []
+  }
+]
