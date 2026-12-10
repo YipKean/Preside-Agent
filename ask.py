@@ -1,5 +1,6 @@
 from openai import OpenAI
 from pydantic import BaseModel
+from search import search
 
 class Answer(BaseModel):
     answer: str
@@ -7,6 +8,23 @@ class Answer(BaseModel):
     answerable: bool
 
 client = OpenAI()
+
+question = input("Question: ")
+
+results = search(question)
+
+context = ""
+
+for score, chunk_id, chunk in results:
+    filename = chunk["source"].removesuffix(".md")
+    url = f"https://docs.preside.org/devguides/presideforms/{filename}.html"
+
+    context += f"""
+Source: {url}
+Content:
+{chunk["content"]}
+
+"""
 
 response = client.responses.parse(
     model="gpt-5-mini",
@@ -19,17 +37,12 @@ response = client.responses.parse(
         Otherwise, set answerable to false, return
         "Not in the docs." and an empty sources list.
     """,
-    input="""
-        Documentation:
-        Preside passes all attributes defined on a form field
-        to the form control through the args struct.
+    input=f"""
+    Documentation:
+    {context}
 
-        Source:
-        https://docs.preside.org/devguides/presideforms/controls.html
-
-        Question:
-        What do isFirst and isLast do in
-        pixl8crm.forms.formFieldLayoutColumns?
+    Question:
+    {question}
     """
 )
 

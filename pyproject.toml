@@ -5,8 +5,11 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "markdownify>=1.2.4",
     "openai>=3.66.0",
     "pydantic>=2.14.4",
+    "requests>=2.34.2",
 ]
 
 [project.scripts]
